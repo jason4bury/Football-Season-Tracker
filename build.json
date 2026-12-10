@@ -1,0 +1,23 @@
+{
+  "AppName": "Football Season Tracker",
+  "EntryScript": "src\\Football-Season-Tracker.ps1",
+  "Icon": "assets\\Football-Season-Tracker.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for tracking football fixtures, results, crowds and league positions, season by season",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Football-Season-Tracker.ps1": "src\\Football-Season-Tracker.ps1",
+      "New-FootballSeasonTrackerShortcut.ps1": "src\\New-FootballSeasonTrackerShortcut.ps1",
+      "Football Season Tracker.cmd": "release\\Football Season Tracker.cmd",
+      "assets\\Football-Season-Tracker.ico": "assets\\Football-Season-Tracker.ico",
+      "assets\\Football-Season-Tracker.png": "assets\\Football-Season-Tracker.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE",
+      "examples\\Fixtures and results example.csv": "examples\\Fixtures and results example.csv",
+      "examples\\League table example.csv": "examples\\League table example.csv"
+    },
+    "Shortcut": "New-FootballSeasonTrackerShortcut.ps1"
+  }
+}
