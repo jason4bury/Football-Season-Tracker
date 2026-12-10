@@ -59,7 +59,7 @@ Double-click **Build.cmd** in the repo folder. It reads `build.json`, checks eve
 4. After each game, pick it and press **Change...** (or Enter) to put in the score, the crowd, the league position and the scorers.
 5. The panel on the right shows the season so far. **Export...** saves a spreadsheet, a page to print or a calendar file, and **Backup...** now and then keeps a copy of everything.
 
-## 📑 CSV layouts
+### CSV layouts
 
 Both kinds of file can be a CSV or an Excel workbook. Copies of these two are in the `examples` folder that comes with the app, and the **CSV layout** buttons in the app show them too.
 
