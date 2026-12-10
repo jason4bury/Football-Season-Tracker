@@ -632,7 +632,7 @@ CSV LAYOUTS
 The CSV layout buttons (in the Import window and in the League table window) show exactly how each file should be set out, and Show the example file opens the examples folder that comes with the app: Fixtures and results example.csv and League table example.csv. Copy one and fill in your own matches or table. In Excel, set the columns out the same way and use Save As, CSV (Comma delimited); an Excel workbook laid out the same way works too.
 
 IMPORTING A FIXTURE LIST
-Import... reads a fixture list or a season of results from a spreadsheet: a CSV file, or an Excel workbook when Excel is on the PC. Headings in the first rows (such as Date, KO, Venue or H/A, Opponent, Competition, Score, Att and Position) say what each column is; a column with no heading is worked out from what's in it. Dates can be full dates, or a day alone (Sat 7) under a month name (August). Scores can be in one cell (2-1) or across three (2, -, 1). Say whether the scores are written with your team's goals first or the home team's first; when the sheet has a won and lost column, the app works it out. The list shows what will be imported before anything changes. A match already in the season on the same day against the same team is brought up to date, not added twice.
+Import... opens a small menu: a fixture list or results, the CSV layout with an example file, and (once a season is open) the league table and its CSV layout. A fixture list or results reads a season from a spreadsheet: a CSV file, or an Excel workbook when Excel is on the PC. Headings in the first rows (such as Date, KO, Venue or H/A, Opponent, Competition, Score, Att and Position) say what each column is; a column with no heading is worked out from what's in it. Dates can be full dates, or a day alone (Sat 7) under a month name (August). Scores can be in one cell (2-1) or across three (2, -, 1). Say whether the scores are written with your team's goals first or the home team's first; when the sheet has a won and lost column, the app works it out. The list shows what will be imported before anything changes. A match already in the season on the same day against the same team is brought up to date, not added twice.
 
 EXPORT AND BACKUPS
 Export... saves the season as a spreadsheet (CSV, opens in Excel), as a page to read or print (it opens in your browser, with the record, the position chart, every match, crowds and scorers), or the fixtures still to play as a calendar file (.ics) for Outlook, Google Calendar or a phone. Backup... saves every season as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
@@ -2997,7 +2997,11 @@ try {
     $ui.BtnEmptyAdd.Add_Click({ Invoke-Safely { Add-Match } })
     $ui.BtnEmptyNew.Add_Click({ Invoke-Safely { New-Season } })
     $ui.BtnEmptyImport.Add_Click({ Invoke-Safely { Show-Import } })
-    $ui.BtnImport.Add_Click({ Invoke-Safely { Show-Import } })
+    $ui.BtnImport.Add_Click({
+            $items = @('A fixture list or results (CSV or Excel)...', { Show-Import }, 'Fixtures CSV layout and example file...', { Show-CsvLayout 'Fixtures' })
+            if ($script:Season) { $items += @('A league table...', { Edit-Table }, 'League table CSV layout and example file...', { Show-CsvLayout 'Table' }) }
+            Show-MenuOn $ui.BtnImport $items
+        })
     $ui.BtnSeason.Add_Click({
             $items = @('New season...', { New-Season })
             if ($script:Season) { $items += @("Change $($script:Season.Name)...", { Edit-Season }, "Remove $($script:Season.Name)...", { Remove-Season }) }

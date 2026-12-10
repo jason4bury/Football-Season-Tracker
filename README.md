@@ -55,7 +55,7 @@ Double-click **Build.cmd** in the repo folder. It reads `build.json`, checks eve
 
 1. Start Football Season Tracker (the shortcut, the Start menu, or **Football Season Tracker.cmd**).
 2. Press **Season...**, **New season...** and give the season (such as 2026-27), the team and its league.
-3. Press **Add match** (Ctrl+N) for each fixture, or **Import...** a fixture list from a spreadsheet.
+3. Press **Add match** (Ctrl+N) for each fixture, or **Import...** a fixture list from a spreadsheet (the Import menu also shows the CSV layout and an example file).
 4. After each game, pick it and press **Change...** (or Enter) to put in the score, the crowd, the league position and the scorers.
 5. The panel on the right shows the season so far. **Export...** saves a spreadsheet, a page to print or a calendar file, and **Backup...** now and then keeps a copy of everything.
 
