@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Football Season Tracker v<version>".
 $script:AppName     = 'Football Season Tracker'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for tracking football fixtures, results, crowds and league positions, season by season'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Football-Season-Tracker'
@@ -137,7 +137,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
         default { return $false }
     }
@@ -1258,9 +1258,9 @@ function Read-CsvRow([string]$Path) {
         $p.TextFieldType = 'Delimited'
         $p.SetDelimiters($(if ($first.Contains("`t") -and -not $first.Contains(',')) { "`t" } elseif (($first.Split(';').Count) -gt ($first.Split(',').Count)) { ';' } else { ',' }))
         $p.HasFieldsEnclosedInQuotes = $true
-        $rows = New-Object System.Collections.ArrayList
+        $rows = New-Object System.Collections.ArrayList; $bad = 0
         while (-not $p.EndOfData -and $rows.Count -lt 2000) {
-            try { [void]$rows.Add([string[]]$p.ReadFields()) } catch { [void]$rows.Add([string[]]@()) }
+            try { [void]$rows.Add([string[]]$p.ReadFields()) } catch { [void]$rows.Add([string[]]@()); $bad++; if ($bad -le 3) { Write-AppLog "Couldn't read a line of $($Path): $($_.Exception.Message)" } }
         }
         return , $rows
     } finally { $p.Close() }
