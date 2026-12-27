@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Football Season Tracker v<version>".
 $script:AppName     = 'Football Season Tracker'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for tracking football fixtures, results, crowds and league positions, season by season'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Football-Season-Tracker'
@@ -608,65 +608,146 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Football Season Tracker keeps a football team's season in one place: the fixtures as they come out, then the scores, the crowds and where the team was in the league after each game. It adds up the league record (played, won, drawn, lost, goals and points), home and away, shows the form, draws the league position over the season, and keeps the crowds, top scorers and records. Each season is kept, so you can look back at any of them.
+## Starting a season
+Season..., New season... asks for the season (such as 2026-27), the team you follow and its league (such as League Two).
+- Matches in that competition count for the league record and the position chart; cup games and friendlies are kept too, and counted under All competitions.
+- Teams in the league sets the bottom of the chart, and Promotion places and Relegation places shade the top and bottom of it.
+- Points for a win is 3 unless you change it.
+A new season starts with the same team and league as the one open, so only the season needs changing. The Season box at the top switches between seasons.
 
-STARTING A SEASON
-Season..., New season... asks for the season (such as 2026-27), the team you follow and its league (such as League Two). Matches in that competition count for the league record and the position chart; cup games and friendlies are kept too, and counted under All competitions. Teams in the league sets the bottom of the chart, and Promotion places and Relegation places shade the top and bottom of it. Points for a win is 3 unless you change it. A new season starts with the same team and league as the one open, so only the season needs changing. The Season box at the top switches between seasons.
-
-ADDING MATCHES
-Add match (or Ctrl+N) opens a match: the date (type it, such as 12/12/2026 or Sat 12 Dec, or press the calendar button), the kick-off, home, away or neutral ground, the opponents and the competition (the arrows list the teams and competitions you've used). Leave the score empty until the game is played. Save, add another saves it and starts the next one a week later with the same kick-off and competition, the quick way to put in a whole fixture list. While a season has no matches yet, the empty list has Add a match too.
-After the game, pick it and press Change... (or Enter, or a double-click) to put in the score, the crowd, the league position after the game and the goalscorers (such as Smith 2, Jones (pen), og). A score note is for things like after extra time, won 4-3 on penalties. Tick Postponed (or called off) for a game that's put off, and change its date when it's put back on.
-
-THE LIST
-All matches shows the season in date order, Results shows the scores with the latest first, Still to play shows the fixtures left, and Home and Away show those only. Each result has a W, D or L in green, orange or red. Competition shows one competition only. Find shows only the matches with all the words you type (opponents, competition, scorers, notes, or a month such as March); Clear empties it.
+=== Matches
+## Adding matches
+Add match (or Ctrl+N) opens a match: the date (type it, such as 12/12/2026 or Sat 12 Dec, or press the calendar button), the kick-off, home, away or neutral ground, the opponents and the competition (the arrows list the teams and competitions you've used). Leave the score empty until the game is played.
+- Save, add another saves it and starts the next one a week later with the same kick-off and competition, the quick way to put in a whole fixture list.
+- While a season has no matches yet, the empty list has Add a match too.
+## After the game
+Pick it and press Change... (or Enter, or a double-click) to put in the score, the crowd, the league position after the game and the goalscorers (such as Smith 2, Jones (pen), og).
+- A score note is for things like after extra time, won 4-3 on penalties.
+- Tick Postponed (or called off) for a game that's put off, and change its date when it's put back on.
+## The list
+- All matches shows the season in date order, Results shows the scores with the latest first, Still to play shows the fixtures left, and Home and Away show those only.
+- Each result has a W, D or L in green, orange or red.
+- Competition shows one competition only.
+- Find shows only the matches with all the words you type (opponents, competition, scorers, notes, or a month such as March); Clear empties it.
 The banner at the top shows the next match when it's within a week (Settings changes how far ahead), the last result, and any games that have been played with no score put in yet.
 
-THE SEASON SO FAR
-The panel on the right shows the match you picked, then the league record (all, home and away), the position now with the highest and lowest of the season, the form (the last six results), the league position chart (hover over a dot for the game, click it to pick that game), the league table, the crowds (home average, biggest and smallest, away average), the top scorers, records (biggest win, heaviest defeat, runs and clean sheets) and how each competition went.
+=== The season
+## The season so far
+The panel on the right shows:
+- the match you picked,
+- the league record (all, home and away), and the position now with the highest and lowest of the season,
+- the form (the last six results),
+- the league position chart (hover over a dot for the game, click it to pick that game),
+- the league table,
+- the crowds (home average, biggest and smallest, away average),
+- the top scorers, records (biggest win, heaviest defeat, runs and clean sheets) and how each competition went.
+## The league table
+The League table section shows the latest table you've saved for the season, with your team picked out and the promotion and relegation places marked (from the season's settings). Add the table... (or Change the table...) opens it.
+- Copy a table from a website or spreadsheet and press Paste a table, or Import a file... for a CSV or Excel file, or type it, one team a line: position, team, played, won, drawn, lost, for, against, goal difference, points (such as 4  Bury  23  16  6  1  32  6  +26  54).
+- Fewer numbers are fine: with just played and points, or played, goal difference and points, the rest is left empty.
+- Start from teams you've played lists every league team on your fixture list, Fill my row from my results puts in your team's numbers from your league matches up to the table's date, and Tidy up lines the columns up.
+- The As at box is the table's date (a line such as As at 6/12/2026 in what you paste or import fills it in).
+Each table is kept by its date, so you can save one every week and look back at earlier ones; saving on a date already kept replaces that table. The printable season page has the latest table too.
 
-THE LEAGUE TABLE
-The League table section shows the latest table you've saved for the season, with your team picked out and the promotion and relegation places marked (from the season's settings). Add the table... (or Change the table...) opens it. Copy a table from a website or spreadsheet and press Paste a table, or Import a file... for a CSV or Excel file, or type it, one team a line: position, team, played, won, drawn, lost, for, against, goal difference, points (such as 4  Bury  23  16  6  1  32  6  +26  54). Fewer numbers are fine: with just played and points, or played, goal difference and points, the rest is left empty. Start from teams you've played lists every league team on your fixture list, Fill my row from my results puts in your team's numbers from your league matches up to the table's date, and Tidy up lines the columns up. The As at box is the table's date (a line such as As at 6/12/2026 in what you paste or import fills it in). Each table is kept by its date, so you can save one every week and look back at earlier ones; saving on a date already kept replaces that table. The printable season page has the latest table too.
-
-CSV LAYOUTS
+=== Importing
+## Importing a fixture list
+Import... opens a small menu: a fixture list or results, the CSV layout with an example file, and (once a season is open) the league table and its CSV layout.
+A fixture list or results reads a season from a spreadsheet: a CSV file, or an Excel workbook when Excel is on the PC.
+- Headings in the first rows (such as Date, KO, Venue or H/A, Opponent, Competition, Score, Att and Position) say what each column is; a column with no heading is worked out from what's in it.
+- Dates can be full dates, or a day alone (Sat 7) under a month name (August).
+- Scores can be in one cell (2-1) or across three (2, -, 1). Say whether the scores are written with your team's goals first or the home team's first; when the sheet has a won and lost column, the app works it out.
+- The list shows what will be imported before anything changes. A match already in the season on the same day against the same team is brought up to date, not added twice.
+While a season has no matches yet, Import a fixture list... in the empty list goes straight to picking the file.
+## CSV layouts
 The CSV layout buttons (in the Import window and in the League table window) show exactly how each file should be set out, and Show the example file opens the examples folder that comes with the app: Fixtures and results example.csv and League table example.csv. Copy one and fill in your own matches or table. In Excel, set the columns out the same way and use Save As, CSV (Comma delimited); an Excel workbook laid out the same way works too.
 
-IMPORTING A FIXTURE LIST
-Import... opens a small menu: a fixture list or results, the CSV layout with an example file, and (once a season is open) the league table and its CSV layout. A fixture list or results reads a season from a spreadsheet: a CSV file, or an Excel workbook when Excel is on the PC. Headings in the first rows (such as Date, KO, Venue or H/A, Opponent, Competition, Score, Att and Position) say what each column is; a column with no heading is worked out from what's in it. Dates can be full dates, or a day alone (Sat 7) under a month name (August). Scores can be in one cell (2-1) or across three (2, -, 1). Say whether the scores are written with your team's goals first or the home team's first; when the sheet has a won and lost column, the app works it out. The list shows what will be imported before anything changes. A match already in the season on the same day against the same team is brought up to date, not added twice. While a season has no matches yet, Import a fixture list... in the empty list goes straight to picking the file.
-
-EXPORT AND BACKUPS
-Export... saves the season as a spreadsheet (CSV, opens in Excel), as a page to read or print (it opens in your browser, with the record, the position chart, every match, crowds and scorers), or the fixtures still to play as a calendar file (.ics) for Outlook, Google Calendar or a phone. Backup... saves every season as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
-
-SETTINGS
+=== More
+## Export and backups
+- Export... saves the season as a spreadsheet (CSV, opens in Excel), as a page to read or print (it opens in your browser, with the record, the position chart, every match, crowds and scorers), or the fixtures still to play as a calendar file (.ics) for Outlook, Google Calendar or a phone.
+- Backup... saves every season as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
+## Settings
 Settings has how many days ahead the next match shows at the top, and the look (Light, Dark or the same as Windows; the look is used from the next start). Settings stays open after Save, so you can change something else; Close shuts it.
-
-WHERE YOUR SEASONS ARE KEPT
+## Where your seasons are kept
 Everything is kept on this PC in %APPDATA%\Football Season Tracker: seasons.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="720" Height="660" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z ,?]+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
